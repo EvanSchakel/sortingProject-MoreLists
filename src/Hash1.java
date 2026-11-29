@@ -17,8 +17,12 @@ public class Hash1 implements ListInterface
 
     private int stringToHash(String s)
     {
-
-        return 0;
+        long sum = 0;
+        for (int i = 0; i < s.length(); i++)
+        {
+            sum += s.charAt(i);
+        }
+        return (int) (sum % TABLE_SIZE);
     }
 
 
