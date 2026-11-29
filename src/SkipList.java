@@ -33,9 +33,32 @@ public class SkipList implements ListInterface
 
     public SLNode search(String word)
     {
-
         found = false;
-        return head;
+        SLNode current = head;
+
+        while (true)
+        {
+            while (!current.getRight().isSentinel())
+            {
+                keyCompare++;
+                int comparison = current.getRight().getWord().compareTo(word);
+                if (comparison > 0)
+                {
+                    break;
+                }
+                if (comparison == 0)
+                {
+                    found = true;
+                }
+                current = current.getRight();
+            }
+
+            if (current.getDown() == null)
+            {
+                return current;
+            }
+            current = current.getDown();
+        }
     }
 
 
