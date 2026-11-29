@@ -65,7 +65,63 @@ public class SkipList implements ListInterface
     @Override
     public void add(String word)
     {
+        SLNode left = search(word);
+        if (found)
+        {
+            left.incrementCount();
+            return;
+        }
 
+        SLNode lowerNode = new SLNode(word);
+        SLNode right = left.getRight();
+        lowerNode.setLeft(left);
+        lowerNode.setRight(right);
+        left.setRight(lowerNode);
+        right.setLeft(lowerNode);
+        refChanges += 4;
+        size++;
+
+        while (rand.nextBoolean())
+        {
+            while (left.getUp() == null && !left.isSentinel())
+            {
+                left = left.getLeft();
+            }
+
+            if (left.getUp() == null)
+            {
+                SLNode newHead = new SLNode(true);
+                SLNode newTail = new SLNode(true);
+                newHead.setDown(head);
+                newTail.setDown(tail);
+                head.setUp(newHead);
+                tail.setUp(newTail);
+                newHead.setRight(newTail);
+                newTail.setLeft(newHead);
+                head = newHead;
+                tail = newTail;
+                height++;
+                refChanges += 8;
+                left = head;
+            }
+            else
+            {
+                left = left.getUp();
+            }
+
+            SLNode upperNode = new SLNode(word);
+            right = left.getRight();
+            upperNode.setLeft(left);
+            upperNode.setRight(right);
+            left.setRight(upperNode);
+            right.setLeft(upperNode);
+            refChanges += 4;
+
+            lowerNode.setUp(upperNode);
+            upperNode.setDown(lowerNode);
+            refChanges += 2;
+            lowerNode = upperNode;
+        }
     }
 
     public int getHeight()
