@@ -150,7 +150,19 @@ public class SkipList implements ListInterface
     @Override
     public int getTotalWords()
     {
+        SLNode current = head;
+        while (current.getDown() != null)
+        {
+            current = current.getDown();
+        }
 
-        return 0;
+        int total = 0;
+        current = current.getRight();
+        while (!current.isSentinel())
+        {
+            total += current.getCount();
+            current = current.getRight();
+        }
+        return total;
     }
 }
