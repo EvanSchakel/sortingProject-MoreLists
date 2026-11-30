@@ -19,8 +19,7 @@ public class Hash2 implements ListInterface
 
     private int stringToHash(String s)
     {
-
-        return 0;
+        return s.charAt(0) % TABLE_SIZE;
     }
 
 
