@@ -76,8 +76,17 @@ public class Hash1 implements ListInterface
     @Override
     public int getDistinctWords()
     {
-
-        return 0;
+        int count = 0;
+        for (int i = 0; i < table.length; i++)
+        {
+            LLNode current = table[i];
+            while (current != null)
+            {
+                count++;
+                current = current.getNext();
+            }
+        }
+        return count;
     }
 
     @Override
