@@ -104,4 +104,19 @@ public class Hash1 implements ListInterface
         }
         return total;
     }
+
+    public int[] getBucketLengths()
+    {
+        int[] lengths = new int[TABLE_SIZE];
+        for (int i = 0; i < table.length; i++)
+        {
+            LLNode current = table[i];
+            while (current != null)
+            {
+                lengths[i]++;
+                current = current.getNext();
+            }
+        }
+        return lengths;
+    }
 }
