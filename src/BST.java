@@ -122,8 +122,16 @@ return x;
     @Override
     public int getDistinctWords()
     {
+        return getDistinctWords(root);
+    }
 
-        return 0;
+    private int getDistinctWords(BSTNode node)
+    {
+        if (node == null)
+        {
+            return 0;
+        }
+        return 1 + getDistinctWords(node.getLeft()) + getDistinctWords(node.getRight());
     }
 
     @Override
