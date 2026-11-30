@@ -92,7 +92,16 @@ public class Hash1 implements ListInterface
     @Override
     public int getTotalWords()
     {
-
-        return 0;
+        int total = 0;
+        for (int i = 0; i < table.length; i++)
+        {
+            LLNode current = table[i];
+            while (current != null)
+            {
+                total += current.getCount();
+                current = current.getNext();
+            }
+        }
+        return total;
     }
 }
