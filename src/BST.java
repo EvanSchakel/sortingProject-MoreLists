@@ -137,8 +137,18 @@ return x;
     @Override
     public int getTotalWords()
     {
+        return getTotalWords(root);
+    }
 
-        return 0;
+    private int getTotalWords(BSTNode node)
+    {
+        if (node == null)
+        {
+            return 0;
+        }
+        return node.getCount()
+            + getTotalWords(node.getLeft())
+            + getTotalWords(node.getRight());
     }
 
 
