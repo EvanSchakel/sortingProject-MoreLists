@@ -17,55 +17,50 @@ public class BST implements ListInterface
     @Override
     public void add(String word)
     {
-BSTNode current = root;
-BSTNode parent = null;
+        BSTNode current = root;
+        BSTNode parent = null;
+        int comparison = 0;
 
-while (current != null){
-    parent = current;
-    keyCompare++;
+        while (current != null)
+        {
+            parent = current;
+            keyCompare++;
+            comparison = word.compareTo(current.getWord());
 
-    int comparison = word.compareTo(current.getWord());
+            if (comparison == 0)
+            {
+                current.incrementCount();
+                return;
+            }
+            else if (comparison < 0)
+            {
+                current = current.getLeft();
+            }
+            else
+            {
+                current = current.getRight();
+            }
+        }
 
-    if (comparison == 0){
-current.incrementCount();
-return;
-
+        BSTNode newNode = new BSTNode(word);
+        if (parent == null)
+        {
+            root = newNode;
+            refChanges++;
+        }
+        else if (comparison < 0)
+        {
+            parent.setLeft(newNode);
+            newNode.setParent(parent);
+            refChanges += 2;
+        }
+        else
+        {
+            parent.setRight(newNode);
+            newNode.setParent(parent);
+            refChanges += 2;
+        }
     }
-
-    else if( comparison < 0){
-
-        current = current.getLeft();
-    }
-
-    else{
-
-        current = current.getRight();
-    }
-
-    
-}
-BSTNode newNode = new BSTNode(word);
-
-if (parent == null){
-
-    root = newNode;
-    refChanges++;
-
-}
-else if (word.compareTo(parent.getWord()) < 0)
-    {
-     parent.setLeft(newNode);
-     newNode.setParent(parent);
-     refChanges += 2;
-    }
-else
-    {
-        parent.setRight(newNode);
-        newNode.setParent(parent);
-        refChanges += 2;
-    }
-
-}
     public BSTNode minimum(BSTNode x)
     {
 
