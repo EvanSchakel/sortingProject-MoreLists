@@ -29,7 +29,36 @@ public class Hash1 implements ListInterface
     @Override
     public void add(String word)
     {
+        String normalizedWord = word.toLowerCase();
+        int bucket = stringToHash(normalizedWord);
+        LLNode current = table[bucket];
+        LLNode previous = null;
 
+        while (current != null)
+        {
+            keyCompare++;
+            if (normalizedWord.equals(current.getWord()))
+            {
+                current.incrementCount();
+                if (previous != null)
+                {
+                    previous.setNext(current.getNext());
+                    refChanges++;
+                    current.setNext(table[bucket]);
+                    refChanges++;
+                    table[bucket] = current;
+                    refChanges++;
+                }
+                return;
+            }
+            previous = current;
+            current = current.getNext();
+        }
+
+        LLNode newNode = new LLNode(normalizedWord, table[bucket]);
+        refChanges++;
+        table[bucket] = newNode;
+        refChanges++;
     }
 
     @Override
