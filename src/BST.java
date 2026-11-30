@@ -95,8 +95,16 @@ return x;
 
     public int getHeight()
     {
+        return getHeight(root);
+    }
 
-        return 0;
+    private int getHeight(BSTNode node)
+    {
+        if (node == null)
+        {
+            return 0;
+        }
+        return 1 + Math.max(getHeight(node.getLeft()), getHeight(node.getRight()));
     }
 
     @Override
